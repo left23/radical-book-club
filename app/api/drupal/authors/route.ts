@@ -48,6 +48,10 @@ function getCollectionPathFromJsonApiType(type: string): string | null {
 
 export async function GET() {
   const apiBaseUrl = process.env.API_BASE_URL;
+  if (!apiBaseUrl) {
+    return Response.json({ error: 'Missing API base URL configuration.' }, { status: 500 });
+  }
+
   const drupalAuthorType = process.env.DRUPAL_AUTHOR_RELATIONSHIP_TYPE || 'taxonomy_term--author';
   const authHeader = await getAuthHeaderWithOAuth(apiBaseUrl);
   const collectionPath = getCollectionPathFromJsonApiType(drupalAuthorType);
@@ -108,6 +112,10 @@ export async function POST(request: Request) {
   }
 
   const apiBaseUrl = process.env.API_BASE_URL;
+  if (!apiBaseUrl) {
+    return Response.json({ error: 'Missing API base URL configuration.' }, { status: 500 });
+  }
+
   const drupalAuthorType = process.env.DRUPAL_AUTHOR_RELATIONSHIP_TYPE || 'taxonomy_term--author';
   const authHeader = await getAuthHeaderWithOAuth(apiBaseUrl);
   const csrfToken = await getCsrfToken(apiBaseUrl, authHeader);

@@ -568,6 +568,10 @@ export async function POST(request: Request) {
   }
 
   const apiBaseUrl = process.env.API_BASE_URL;
+  if (!apiBaseUrl) {
+    return Response.json({ error: 'Missing API base URL configuration.' }, { status: 500 });
+  }
+
   const drupalNodeType = process.env.DRUPAL_JSONAPI_NODE_TYPE || 'book';
   const drupalAudioField = process.env.DRUPAL_AUDIO_FIELD_NAME || 'field_audio_recording';
   const drupalMediaBundle = process.env.DRUPAL_MEDIA_AUDIO_BUNDLE || 'spoken_word';
