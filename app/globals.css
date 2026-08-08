@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+/*
+  Local webfonts temporarily disabled to avoid 404s while font assets are unavailable.
+  Re-enable these @font-face blocks once files exist under /public/fonts.
+
+@font-face {
+  font-family: "librebaskerville-regular";
+  src: url("/fonts/librebaskerville/librebaskerville-regular-webfont.woff2") format("woff2"),
+    url("/fonts/librebaskerville/librebaskerville-regular-webfont.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "librebaskerville-bold";
+  src: url("/fonts/librebaskerville/librebaskerville-bold-webfont.woff2") format("woff2"),
+    url("/fonts/librebaskerville/librebaskerville-bold-webfont.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "metropolis-extrabold";
+  src: url("/fonts/metropolis/metropolis-extrabold-webfont.woff2") format("woff2"),
+    url("/fonts/metropolis/metropolis-extrabold-webfont.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "metropolis-bold";
+  src: url("/fonts/metropolis/metropolis-bold-webfont.woff2") format("woff2"),
+    url("/fonts/metropolis/metropolis-bold-webfont.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "metropolis-semibold";
+  src: url("/fonts/metropolis/metropolis-semibold-webfont.woff2") format("woff2"),
+    url("/fonts/metropolis/metropolis-semibold-webfont.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "metropolis-medium";
+  src: url("/fonts/metropolis/metropolis-medium-webfont.woff2") format("woff2"),
+    url("/fonts/metropolis/metropolis-medium-webfont.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "metropolis-regular";
+  src: url("/fonts/metropolis/metropolis-regular-webfont.woff2") format("woff2"),
+    url("/fonts/metropolis/metropolis-regular-webfont.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "metropolis-italic";
+  src: url("/fonts/metropolis/metropolis-regularitalic-webfont.woff2") format("woff2"),
+    url("/fonts/metropolis/metropolis-regularitalic-webfont.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+*/
+
+/* Consolidated font rules extracted from main.min.css */
+body {
+  font-family: "metropolis-regular", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6{
+  font-family: "librebaskerville-bold", serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+em,
+i {
+  font-family: "metropolis-italic", sans-serif;
+}
+
+b,
+strong,
+th,
+.btn,
+button {
+  font-family: "metropolis-bold", sans-serif;
+}
+
+blockquote p,
+blockquote cite {
+  font-family: "metropolis-medium", sans-serif;
+}
+
+
+.drop-cap::first-letter {
+  font-family: "metropolis-extrabold", sans-serif;
+}
+
+abbr {
+  font-family: "metropolis-bold", sans-serif;
+}
+
+code,
+pre,
+samp,
+var {
+  font-family: Consolas, "Andale Mono", Courier, "Courier New", monospace;
+}
+
+label > .label-text {
+  font-family: "librebaskerville-regular", serif;
+}
+
+@media only screen and (max-width: 800px) {
+  .header__nav {
+    font-family: "metropolis-semibold", sans-serif;
+  }
+}
+
+.article__description p:first-child {
+  font-family: metropolis-medium,sans-serif;
+  font-size: 1.25rem;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+:root {
+  --background: #f3f6fb;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-muted: #eef2f7;
+  --border: #e3e9f3;
+  --muted: #52607a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --warning-bg: #fff8e6;
+  --warning-border: #f3d28b;
+  --warning-fg: #7a4b00;
+  --success-bg: #e9f9ee;
+  --success-border: #9ad8af;
+  --success-fg: #166534;
+  --danger-bg: #fff1f2;
+  --danger-border: #f3b0b6;
+  --danger-fg: #b42318;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-border: var(--warning-border);
+  --color-warning-fg: var(--warning-fg);
+  --color-success-bg: var(--success-bg);
+  --color-success-border: var(--success-border);
+  --color-success-fg: var(--success-fg);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-danger-fg: var(--danger-fg);
+  --font-sans: "metropolis-regular", "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #090f1f;
+    --foreground: #e5e7eb;
+    --surface: #0f172a;
+    --surface-muted: #111b32;
+    --border: #1d2a44;
+    --muted: #9aa7bd;
+    --primary: #60a5fa;
+    --primary-foreground: #081124;
+    --warning-bg: #2a210c;
+    --warning-border: #5b4717;
+    --warning-fg: #f9d684;
+    --success-bg: #11261b;
+    --success-border: #285238;
+    --success-fg: #86efac;
+    --danger-bg: #2b1417;
+    --danger-border: #5b262d;
+    --danger-fg: #fca5a5;
+  }
+}
+
+html.dark {
+  --background: #090f1f;
+  --foreground: #e5e7eb;
+  --surface: #0f172a;
+  --surface-muted: #111b32;
+  --border: #1d2a44;
+  --muted: #9aa7bd;
+  --primary: #60a5fa;
+  --primary-foreground: #081124;
+  --warning-bg: #2a210c;
+  --warning-border: #5b4717;
+  --warning-fg: #f9d684;
+  --success-bg: #11261b;
+  --success-border: #285238;
+  --success-fg: #86efac;
+  --danger-bg: #2b1417;
+  --danger-border: #5b262d;
+  --danger-fg: #fca5a5;
+}
+
+html.light {
+  --background: #f3f6fb;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --surface-muted: #eef2f7;
+  --border: #e3e9f3;
+  --muted: #52607a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --warning-bg: #fff8e6;
+  --warning-border: #f3d28b;
+  --warning-fg: #7a4b00;
+  --success-bg: #e9f9ee;
+  --success-border: #9ad8af;
+  --success-fg: #166534;
+  --danger-bg: #fff1f2;
+  --danger-border: #f3b0b6;
+  --danger-fg: #b42318;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+audio {
+  color-scheme: light dark;
+  accent-color: var(--primary);
+}
+
+.audio-player {
+  width: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  .audio-player {
+    filter: brightness(0.95) contrast(1.05);
+  }
+}
+
+html.dark .audio-player {
+  filter: brightness(0.95) contrast(1.05);
+}
